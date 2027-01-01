@@ -1,0 +1,17 @@
+﻿如果游戏出现 "Shader compilation failures are Fatal"、卡在编译、或进入含光追 PSO 的场景时崩溃，可以尝试在
+%LOCALAPPDATA%\ProjectPBZ\Saved\Config\Windows\Engine.ini 中加入以下内容（文件不存在就新建；已有内容则在末尾追加）：
+
+[SystemSettings]
+r.RayTracing=0
+r.Lumen.HardwareRayTracing=0
+r.Shadow.Virtual.Enable=0
+
+说明：
+- 本机 Intel Iris Xe 原生 D3D12 的 OPTIONS5.RaytracingTier = 0（不支持硬件光追），
+  但游戏仍会创建 Lumen 硬件光追 compute PSO（如 LumenScreenProbeGatherHardwareRayTracingCS），
+  驱动会返回 E_INVALIDARG（0x80070057）。目前日志里共出现 132 次，未阻塞编译与进入游戏。
+- 上面三个 CVar 的用途是关掉硬件光追 / Lumen 硬件光追 / 虚拟阴影贴图，
+  避免这些 PSO 被创建或使用；这是规避方案，不是根因修复。
+- 若要还原，把这几行删掉并重启游戏即可。
+- 修改配置后首次进入可能需要重新编译部分 PSO；PSO 缓存位于
+  <Steam库>\steamapps\common\PBZ\ProjectPBZ\Saved\Cache\，删除它会重头编译，请勿随意删除。

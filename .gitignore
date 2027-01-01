@@ -1,0 +1,27 @@
+# ---- 编译产物 / 二进制 ----
+*.dll
+*.exe
+*.pdb
+*.lib
+*.obj
+*.o
+*.zip
+*.7z
+*.iso
+*.bin
+*.log
+
+# ---- 构建输出 / 工具链 / 缓存 ----
+dist/
+tools/
+.zig-cache/
+zig-cache/
+__pycache__/
+*.pyc
+
+# ---- 本地生成的 payload（Release 打包时生成）----
+src/deployer/noexe/payload/
+
+# ---- 调试 / 测试临时文件 ----
+a64_*.bin
+_pbz_a64_*.tmp
