@@ -1,4 +1,4 @@
-# PBZ_Xe
+#  Intel Iris Xe 核显运行《影之刃零》
 
 > 让 **Intel Iris Xe 核显**也能运行《影之刃零》（Phantom Blade Zero）的兼容补丁
 > 不修改游戏原有文件，只在软件层做特性伪装与 64 位原子指令改写；手动安装时只需把 4 个 DLL 放进游戏目录。
